@@ -6,7 +6,7 @@
 /*   By: finarako <finarako@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 21:55:55 by finarako          #+#    #+#             */
-/*   Updated: 2026/10/31 06:40:00 by finarako         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:58:11 by finarako         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,8 @@ int	parce_arg(int argc, char **argv, t_config *config)
 	config->dongle_cooldown = is_positive(argv[7]);
 	config->sheduler = is_sheduler(argv[8]);
 	if (config->num_coders <= 0 || config->time_to_burnout <= 0
-		|| config->time_to_compile < 0 || config->time_to_debug < 0
-		|| config->time_to_refactor < 0 || config->num_compiles_required < 0
+		|| config->time_to_compile <= 0 || config->time_to_debug <= 0
+		|| config->time_to_refactor <= 0 || config->num_compiles_required < 0
 		|| config->dongle_cooldown < 0 || (int)config->sheduler == -1)
 		return (printf("ERROR VALUE! THE PROGRAM STOP! SORRY\n"), 1);
 	return (0);
