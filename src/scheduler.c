@@ -94,11 +94,12 @@ int	has_highest_priority(t_dongle *dongle, t_coder *coder)
 	return (1);
 }
 
-void	releaser_dongle(t_dongle *dongle)
+void	releaser_dongle(t_dongle *dongle, int update_time)
 {
 	pthread_mutex_lock(&dongle->mutex);
 	dongle->is_taken = 0;
-	dongle->last_released_time = get_current_time();
+	if (update_time)
+		dongle->last_released_time = get_current_time();
 	pthread_cond_broadcast(&dongle->cond);
 	pthread_mutex_unlock(&dongle->mutex);
 }

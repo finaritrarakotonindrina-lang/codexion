@@ -49,7 +49,7 @@ static void	init_coder_dongles(t_coder *coder, t_config *config, int i)
 	coder->right_dongle = &config->dongles[i];
 	coder->first_dongle = coder->left_dongle;
 	coder->second_dongle = coder->right_dongle;
-	if (coder->id == config->num_coders)
+	if (coder->id % 2 == 0)
 	{
 		coder->first_dongle = coder->right_dongle;
 		coder->second_dongle = coder->left_dongle;

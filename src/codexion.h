@@ -30,7 +30,8 @@ int		pthread_create_init(t_config *config);
 void	pthread_join_init(t_config *config);
 
 void	*coder_behaviour(void *args);
-int		taker_dongle(t_dongle *dongle, t_coder *coder);
+int		taker_dongle(t_dongle *dongle, t_coder *coder, int mode);
+void	queue_waiter(t_dongle *dongle, t_coder *c, int add);
 void	is_release(t_coder *c);
 
 int		all_coders_done(t_coder *coders);
@@ -48,6 +49,6 @@ void	ft_usleep(long time_in_ms, t_config *config);
 void	add_waiter(t_dongle *dongle, t_coder *coder);
 void	remove_waiter(t_dongle *dongle, t_coder *coder);
 int		has_highest_priority(t_dongle *dongle, t_coder *coder);
-void	releaser_dongle(t_dongle *dongle);
+void	releaser_dongle(t_dongle *dongle, int update_time);
 
 #endif
