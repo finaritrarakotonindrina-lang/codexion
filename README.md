@@ -44,14 +44,14 @@ make re     # Recompile
 #### Examples
 
 ```bash
-# Standard run (5 coders, 7 compiles each, FIFO)
-./codexion 5 800 200 200 0 7 0 fifo
+# Standard run (5 coders, 10 compiles each, FIFO)
+./codexion 5 2000 200 200 200 10 0 fifo
 
-# Real-time scheduling with cooldown (5 coders, EDF, 10ms cooldown)
-./codexion 5 800 200 200 0 7 10 edf
+# Real-time scheduling with cooldown (5 coders, EDF, 400ms cooldown)
+./codexion 5 3000 200 200 200 10 400 edf
 
 # Burnout test (1 coder cannot acquire two dongles)
-./codexion 1 800 200 200 0 1 0 fifo
+./codexion 1 800 200 200 200 10 0 fifo
 ```
 
 ---
@@ -78,13 +78,12 @@ The implementation coordinates shared resources using standard POSIX threading p
 ## Blocking Cases Handled
 
 1. **Deadlock Prevention (Coffman's Conditions)**:
-   - *Circular Wait* is broken via asymmetric dongle pickup: coders $1$ to $N-1$ acquire their left dongle first, while coder $N$ acquires their right dongle first. This guarantees a directed acyclic resource graph.
+   - *Circular Wait* & *Hold and Wait* are broken via even/odd asymmetric dongle ordering combined with non-blocking second-dongle rollback (`take_pair`): if a coder acquires its first dongle and the second is unavailable, it immediately releases the first dongle without blocking neighbors and waits passively on the unavailable dongle.
 2. **Single Coder**:
    - If `number_of_coders == 1`, the coder takes the single dongle and waits passively until burnout is detected, preventing self-deadlock.
 3. **Starvation Prevention & Liveness**:
-   - The EDF scheduler dynamically prioritizes the coder closest to burnout.
+   - Coders register in both adjacent dongle queues while waiting (`queue_waiter`), ensuring the EDF scheduler always enforces global urgency across neighbors and prevents lower-priority threads from preempting a starving neighbor.
    - The FIFO scheduler preserves strict arrival order.
-   - In odd-numbered rings, a dynamic refactoring offset prevents alternating pairs from indefinitely starving odd neighbors.
 4. **Dongle Cooldown without Busy-Waiting**:
    - Cooldown waits use `pthread_cond_timedwait()` with an absolute timestamp (`CLOCK_REALTIME`), avoiding CPU-intensive polling loops.
 5. **Precise Burnout Detection**:

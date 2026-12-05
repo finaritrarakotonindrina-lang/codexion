@@ -6,7 +6,7 @@
 /*   By: finarako <finarako@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:52:00 by finarako          #+#    #+#             */
-/*   Updated: 2026/12/05 12:52:00 by finarako         ###   ########.fr       */
+/*   Updated: 2026/12/05 14:18:02 by finarako         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,4 +93,3 @@ void	queue_waiter(t_dongle *dongle, t_coder *c, int add)
 	}
 	pthread_mutex_unlock(&dongle->mutex);
 }
-

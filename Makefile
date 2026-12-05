@@ -20,6 +20,7 @@ SRCS		= $(SRCDIR)/codexion.c \
 			  $(SRCDIR)/parsing.c \
 			  $(SRCDIR)/init.c \
 			  $(SRCDIR)/behaviour.c \
+			  $(SRCDIR)/dongles.c \
 			  $(SRCDIR)/monitor.c \
 			  $(SRCDIR)/scheduler.c \
 			  $(SRCDIR)/utils.c
